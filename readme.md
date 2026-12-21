@@ -64,6 +64,16 @@ pip install -r requirements.txt
 ```bash
 streamlit run churnapp.py
 ```
+
+## Validation
+
+The feature encoder used by the UI is isolated in `churn_logic.py` and covered by regression tests. Run them locally with:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Every pull request also runs the tests and compiles the Python modules in GitHub Actions.
 ## Model Performance
 
 Model: Random Forest Classifier

@@ -1,6 +1,7 @@
 import streamlit as st
 import joblib
-import numpy as np
+
+from churn_logic import build_input_row
 
 # Load model and columns
 model = joblib.load("churn_model.pkl")
@@ -99,27 +100,18 @@ threshold = st.slider(
     step=0.005
 )
 
-# Encode user input
-input_dict = {
-    'gender': 1 if gender == 'Male' else 0,
-    'SeniorCitizen': 1 if senior == 'Yes' else 0,
-    'Partner': 1 if partner == 'Yes' else 0,
-    'Dependents': 1 if dependents == 'Yes' else 0,
-    'tenure': tenure,
-    'MonthlyCharges': monthly,
-    'TotalCharges': total,
-    'PaperlessBilling': 1
-}
-
-# One-hot for Contract
-for col in columns:
-    if 'Contract_' in col:
-        input_dict[col] = 1 if contract in col else 0
-    elif col not in input_dict:
-        input_dict[col] = 0
-
-# Format and predict
-input_array = np.array([input_dict[col] for col in columns]).reshape(1, -1)
+# Encode the form using the same feature order used during training.
+input_array = build_input_row(
+    gender=gender,
+    senior=senior,
+    partner=partner,
+    dependents=dependents,
+    tenure=tenure,
+    monthly=monthly,
+    total=total,
+    contract=contract,
+    columns=columns,
+)
 
 if st.button("Predict"):
     proba = model.predict_proba(input_array)[0][1]
