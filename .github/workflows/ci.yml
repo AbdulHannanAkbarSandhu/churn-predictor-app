@@ -16,7 +16,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
+      - name: Install evaluation dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements-ci.txt
       - name: Compile Python modules
-        run: python -m compileall -q churn_logic.py tests
+        run: python -m compileall -q churn_logic.py evaluate_model.py tests
       - name: Run encoding tests
         run: python -m unittest discover -s tests -v
+      - name: Generate model evaluation report
+        run: python evaluate_model.py --threshold 0.60 --output metrics.json

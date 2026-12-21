@@ -74,6 +74,8 @@ python -m unittest discover -s tests -v
 ```
 
 Every pull request also runs the tests and compiles the Python modules in GitHub Actions.
+
+For model-level metrics, see [MODEL_CARD.md](MODEL_CARD.md) and run `python evaluate_model.py --threshold 0.60`.
 ## Model Performance
 
 Model: Random Forest Classifier
